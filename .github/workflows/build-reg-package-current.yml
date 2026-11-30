@@ -1,4 +1,5 @@
 name: Build current REG.RU package
+# rebuild 2026-11-30 routing recovery
 
 on:
   push:
