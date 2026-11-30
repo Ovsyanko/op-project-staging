@@ -3,8 +3,8 @@ name: Build current REG.RU package
 
 on:
   push:
-    paths:
-      - ".github/workflows/build-reg-package-current.yml"
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
