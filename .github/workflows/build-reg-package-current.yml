@@ -13,10 +13,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout verified staging commit
+      - name: Checkout current main
         uses: actions/checkout@v4
         with:
-          ref: d516f6ad2533ea81f94fd9e42dc1cf9812b358ee
+          ref: main
 
       - name: Build and validate production tree
         shell: bash
@@ -160,12 +160,93 @@ jobs:
           print("FULL PRODUCTION VALIDATION OK")
           PY
 
+          # Record exactly which source commit produced the package.
+          printf '%s\n' "${GITHUB_SHA}" > /tmp/op-project-reg/BUILD_SOURCE_COMMIT.txt
+
+          # Runtime-style route validation: every expected public route must resolve
+          # to an index.html and every literal local href/src/css url must point
+          # to an existing file after production path conversion.
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          import re, sys
+
+          root=Path("/tmp/op-project-reg")
+          routes=[
+              "","referencelist","contacts","offers","tech-project","optimisation","tech-audit",
+              "revision","supply","installation","drying","grinding","combustion","briquetting",
+              "pellets","heat-recovery","charcoal","presswood","composite","page-derevo",
+              "agro","poultry","food","energy","plant","policy","insulation","callmeback"
+          ]
+          bad=[]
+          for r in routes:
+              p=root/("index.html" if not r else f"{r}/index.html")
+              if not p.exists() or p.stat().st_size < 100:
+                  bad.append(f"route missing or empty: /{r}/ -> {p.relative_to(root)}")
+
+          text_ext={".html",".htm",".css",".js"}
+          for p in root.rglob("*"):
+              if not p.is_file() or p.suffix.lower() not in text_ext:
+                  continue
+              try:
+                  s=p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              rel=p.relative_to(root)
+              for pat in [
+                  r'(?:href|src)\s*=\s*["\']([^"\']+)["\']',
+                  r'url\(\s*["\']?([^"\')]+)'
+              ]:
+                  for m in re.finditer(pat,s,re.I):
+                      raw=m.group(1).strip()
+                      if not raw or raw.startswith(("#","mailto:","tel:","javascript:","data:","http://","https://","//")):
+                          continue
+                      if "$" in raw or "{" in raw or "}" in raw:
+                          continue
+                      path=urlsplit(raw).path
+                      if not path.startswith("/") or path.startswith("/api/"):
+                          continue
+                      target=root/path.lstrip("/")
+                      if path.endswith("/"):
+                          target=target/"index.html"
+                      if not target.exists():
+                          bad.append(f"broken local asset/link in {rel}: {raw}")
+
+          # Production-only safety checks.
+          alltxt="\n".join(
+              p.read_text(encoding="utf-8",errors="ignore")
+              for p in root.rglob("*")
+              if p.is_file() and p.suffix.lower() in {".html",".css",".js",".txt",".xml",".php"}
+          )
+          if "/op-project-staging" in alltxt:
+              bad.append("staging prefix remains in production package")
+          if 'noindex,nofollow' in (root/"index.html").read_text(encoding="utf-8",errors="ignore").lower():
+              bad.append("homepage still contains noindex")
+          robots=(root/"robots.txt").read_text(encoding="utf-8",errors="ignore") if (root/"robots.txt").exists() else ""
+          if "Allow: /" not in robots:
+              bad.append("robots.txt does not allow indexing")
+          sitemap=(root/"sitemap.xml").read_text(encoding="utf-8",errors="ignore") if (root/"sitemap.xml").exists() else ""
+          for r in routes:
+              if not r or r in {"callmeback"}:
+                  continue
+              if f"https://op-project.ru/{r}/" not in sitemap:
+                  bad.append(f"sitemap missing route: /{r}/")
+
+          report=root/"BUILD_VALIDATION_REPORT.txt"
+          if bad:
+              report.write_text("FAILED\n"+"\n".join(sorted(set(bad)))+"\n",encoding="utf-8")
+              print(report.read_text(encoding="utf-8"))
+              raise SystemExit(1)
+          report.write_text("PASSED\nAll expected routes and local links validated.\n",encoding="utf-8")
+          print(report.read_text(encoding="utf-8"))
+          PY
+
           cd /tmp/op-project-reg
-          zip -qr /tmp/op-project-reg-2026-10-22-v2.zip .
+          zip -qr /tmp/op-project-reg-current.zip .
 
       - name: Upload REG.RU package
         uses: actions/upload-artifact@v4
         with:
-          name: op-project-reg-2026-10-22-v2
-          path: /tmp/op-project-reg-2026-10-22-v2.zip
+          name: op-project-reg-current
+          path: /tmp/op-project-reg-current.zip
           retention-days: 7
