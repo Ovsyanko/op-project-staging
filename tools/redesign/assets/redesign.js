@@ -80,7 +80,8 @@
     const setPicture = (element, className) => {
       const picture = document.createElement('span');
       picture.className = className;
-      picture.style.backgroundImage = element.style.backgroundImage;
+      picture.style.setProperty('--slide-photo', element.style.backgroundImage);
+      picture.style.backgroundImage = 'var(--slide-photo)';
       picture.setAttribute('aria-hidden', 'true');
       element.prepend(picture);
     };
