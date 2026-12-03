@@ -1,0 +1,11 @@
+/* OP-Project static staging fixes */
+@font-face{font-family:"Mabry Pro";src:url("/op-project-staging/tools/redesign/assets/fonts/MabryPro-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Mabry Pro";src:url("/op-project-staging/tools/redesign/assets/fonts/MabryPro-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Mabry Pro";src:url("/op-project-staging/tools/redesign/assets/fonts/MabryPro-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Mabry Pro";src:url("/op-project-staging/tools/redesign/assets/fonts/MabryPro-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+.g-fade-init,.g-fade-slide-ttb-init,.g-fade-slide-btt-init,.g-fade-slide-rtl-init,.g-fade-slide-ltr-init{opacity:1!important;transform:none!important}
+article[class*="-skeleton"],div[class*="-skeleton"]{display:none!important}
+.ds-skeleton-text,.ds-skeleton-image{display:none!important}
+main article[style*="visibility:hidden"],main section[style*="visibility:hidden"],main div[style*="visibility:hidden"]{visibility:visible!important;height:auto!important;overflow:visible!important}
+.ds-sniped-text__snip_hidden{position:static!important;clip:auto!important;height:auto!important;margin:0!important;width:auto!important;overflow:visible!important}
+.ds-logo__image{content:url("/op-project-staging/tools/redesign/assets/images/2bf9c3bcb712.webp")}
