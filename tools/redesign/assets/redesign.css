@@ -68,8 +68,9 @@ body main form button:disabled { opacity: .65; cursor: wait; }
 /* Home */
 body.op-home .hero { padding-block: 34px 0; }
 body.op-home .carousel {
+  --banner-shade: 59 42 33;
   height: clamp(400px, 38vw, 520px);
-  overflow: hidden; border-radius: 20px; background: var(--navy);
+  overflow: hidden; border-radius: 20px; background: rgb(var(--banner-shade));
 }
 body.op-home .slide {
   justify-content: flex-start; align-items: center; text-align: left;
@@ -83,9 +84,9 @@ body.op-home .slide-picture {
 }
 body.op-home .slide-picture::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgb(16 31 53 / 73%) 0%,
-    rgb(16 31 53 / 72%) 36%, rgb(16 31 53 / 59%) 52%,
-    rgb(16 31 53 / 15%) 75%, transparent 92%);
+  background: linear-gradient(90deg, rgb(var(--banner-shade) / 73%) 0%,
+    rgb(var(--banner-shade) / 72%) 36%, rgb(var(--banner-shade) / 59%) 52%,
+    rgb(var(--banner-shade) / 15%) 75%, transparent 92%);
 }
 body.op-home .slide-copy {
   padding: 18px 0 58px clamp(28px, 5vw, 74px);
@@ -334,7 +335,7 @@ body main video { display: block; max-width: 100%; }
   body.op-home .slide { align-items: flex-end; }
   body.op-home .slide-picture { inset: 0 0 40%; }
   body.op-home .slide-picture::after {
-    background: linear-gradient(0deg, var(--navy) 1%, rgba(16, 31, 53, .28) 32%, transparent 80%);
+    background: linear-gradient(0deg, rgb(var(--banner-shade)) 1%, rgb(var(--banner-shade) / 28%) 32%, transparent 80%);
   }
   body.op-home .slide-copy {
     width: 100%; max-width: none; padding: 20px 22px 75px;
