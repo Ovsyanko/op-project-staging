@@ -81,21 +81,11 @@ body.op-home .slide::after { display: none; }
 body.op-home .slide-picture {
   position: absolute; inset: 0; background-size: cover; background-position: center;
 }
-/* Retain the framing on the right while softening the same image beneath the copy. */
-@media (min-width: 761px) {
-  body.op-home .slide-picture::before {
-    content: ""; position: absolute; inset: 0;
-    backdrop-filter: blur(20px);
-    background-color: rgb(16 31 53 / 88%);
-  }
-  body.op-home .slide-picture::after {
-    content: ""; position: absolute; inset: 0 0 0 44%;
-    background-image:
-      linear-gradient(90deg, rgb(16 31 53 / 74%), transparent 58%),
-      var(--slide-photo);
-    background-size: cover; background-position: center;
-    mask-image: linear-gradient(90deg, transparent, #000 29%);
-  }
+body.op-home .slide-picture::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(16 31 53 / 73%) 0%,
+    rgb(16 31 53 / 72%) 36%, rgb(16 31 53 / 59%) 52%,
+    rgb(16 31 53 / 15%) 75%, transparent 92%);
 }
 body.op-home .slide-copy {
   padding: 18px 0 58px clamp(28px, 5vw, 74px);
@@ -344,7 +334,6 @@ body main video { display: block; max-width: 100%; }
   body.op-home .slide { align-items: flex-end; }
   body.op-home .slide-picture { inset: 0 0 40%; }
   body.op-home .slide-picture::after {
-    content: ""; position: absolute; inset: 0;
     background: linear-gradient(0deg, var(--navy) 1%, rgba(16, 31, 53, .28) 32%, transparent 80%);
   }
   body.op-home .slide-copy {
