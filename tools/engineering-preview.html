@@ -27,11 +27,12 @@ run.onclick=async()=>{
       const doc=await loadView(route.value,360);
       for(const width of size.options){
         frame.width=width.value;
+        // The iframe includes the vertical scrollbar, the document width excludes it.
         const max=doc.documentElement.clientWidth;
         const checks={
-          'ширина':max===Number(width.value)&&doc.documentElement.scrollWidth<=max+1,
+          'ширина':frame.clientWidth===Number(width.value)&&max>0&&doc.documentElement.scrollWidth<=max+1,
           'заголовок':doc.querySelectorAll('main h1').length===1,
-          'форма':!!doc.querySelector('form[data-op-contact-ready] [name=consent]'),
+          'форма':!!doc.querySelector('form[data-op-contact-ready] [name=consent]')&&!!doc.querySelector('form button[type=submit]:disabled'),
           'подвал':doc.querySelectorAll('footer a[href$="/air-cleaning/"]').length===2&&!!doc.querySelector('footer a[href$="/policy/"]'),
           'разметка':!!JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'],
           'карточки':route.value?doc.querySelector('.hero-img img').naturalWidth>0:doc.querySelectorAll('.techgrid a').length===9&&doc.querySelectorAll('.services .imgcard').length===9,
