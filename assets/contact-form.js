@@ -1,6 +1,8 @@
 (()=>{ 
   'use strict';
-  const API = location.hostname.endsWith('github.io') ? 'https://op-co.ru/api/contact.php' : '/api/contact.php';
+  // Never send contact details from preview hosts. Production stays same-origin.
+  const preview = !['op-project.ru', 'www.op-project.ru'].includes(location.hostname);
+  const API = '/api/contact.php';
   const POLICY = location.hostname.endsWith('github.io') ? '/op-project-staging/policy/' : '/policy/';
 
   function isRequestForm(form){
@@ -103,6 +105,12 @@
     [...form.querySelectorAll('small')].forEach(s=>{if(/staging|не отправляет|электронной почте/i.test(s.textContent))s.remove();});
     let status=document.createElement('div');status.className='op-form-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');form.append(status);
 
+    if (preview) {
+      form.addEventListener('submit', event => event.preventDefault());
+      submit.disabled = true;
+      status.textContent = 'Тестовая версия. Данные формы не отправляются.';
+      return;
+    }
     form.addEventListener('submit',async e=>{
       e.preventDefault();
       status.textContent='';status.className='op-form-status';
