@@ -1,0 +1,49 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка адаптивной верстки — ОП Проект</title>
+<style>body{font:16px/1.5 Arial,sans-serif;color:#132339;margin:20px}h1{font-size:24px}button,select{font:inherit;padding:6px;margin:4px}iframe{display:block;height:770px;border:1px solid #b9c9de;margin-top:12px;background:white}output{display:block;white-space:pre-wrap}section{overflow:auto;background:#eff3f8}iframe{margin:12px auto}</style></head>
+<body><h1>Проверка адаптивной верстки</h1>
+<label>Страница <select id="path"><option value="">Главная</option><option value="air-cleaning/">Очистка воздуха</option><option value="heat-networks/">Тепловые сети</option><option value="combustion/">Котлы и топки</option><option value="energy/">Энергетика</option></select></label>
+<label>Ширина <select id="width"><option>360</option><option>320</option><option>390</option><option>768</option><option>1024</option><option>1440</option></select></label>
+<button id="run">Проверить все размеры</button><output aria-live="polite"></output>
+<section><iframe title="Просмотр макета"></iframe></section>
+<script>
+const frame=document.querySelector('iframe'),output=document.querySelector('output'),path=document.querySelector('#path'),size=document.querySelector('#width'),run=document.querySelector('#run');
+async function loadView(route,width) {
+  frame.width=width;
+  await new Promise(resolve=>{frame.onload=resolve;frame.src='./redesign/'+route});
+  const doc=frame.contentDocument;
+  await doc.fonts.ready;
+  return doc;
+}
+function show(){loadView(path.value,size.value)}
+size.onchange=path.onchange=show;
+run.onclick=async()=>{
+  run.disabled=path.disabled=size.disabled=true;
+  const errors=[];let total=0;
+  try {
+    for(const route of path.options){
+      const doc=await loadView(route.value,360);
+      for(const width of size.options){
+        frame.width=width.value;
+        const max=doc.documentElement.clientWidth;
+        const checks={
+          'ширина':max===Number(width.value)&&doc.documentElement.scrollWidth<=max+1,
+          'заголовок':doc.querySelectorAll('main h1').length===1,
+          'форма':!!doc.querySelector('form[data-op-contact-ready] [name=consent]'),
+          'подвал':doc.querySelectorAll('footer a[href$="/air-cleaning/"]').length===2&&!!doc.querySelector('footer a[href$="/policy/"]'),
+          'разметка':!!JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'],
+          'карточки':route.value?doc.querySelector('.hero-img img').naturalWidth>0:doc.querySelectorAll('.techgrid a').length===9&&doc.querySelectorAll('.services .imgcard').length===9,
+          'текст':[...doc.querySelectorAll('article, .techgrid a, .services h3, .hero-copy h1')].every(e=>e.scrollWidth<=e.clientWidth+1)
+        };
+        total++;
+        for(const [name,ok] of Object.entries(checks))if(!ok)errors.push(route.text+' '+width.value+' — '+name);
+      }
+      output.textContent='Проверено '+total+' вариантов. Ошибок — '+errors.length+'\n'+errors.join('\n');
+    }
+  } catch(e){output.textContent='Проверка прервана. '+e.message}
+  finally {run.disabled=path.disabled=size.disabled=false;show()}
+};
+show();
+</script></body></html>

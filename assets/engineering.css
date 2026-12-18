@@ -1,0 +1,35 @@
+/* Process engineering pages */
+main.engineering {max-width:1264px;margin:auto;padding:36px clamp(16px,3.2vw,46px) 0;color:#132339}
+.engineering .hero {display:grid;grid-template-columns:1.12fr 1fr;overflow:hidden;border-radius:16px;background:#eff3f8;border:1px solid #dce4ee}
+.engineering .hero-copy {padding:clamp(23px,3.6vw,48px);align-self:center}
+.engineering .hero-img {position:relative;min-height:360px}
+.engineering .hero-img img {position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.engineering .hero-img.diagram img {object-fit:contain;background:white}
+.engineering h1 {font-size:clamp(31px,4.2vw,54px);line-height:1.06;font-weight:500;letter-spacing:-.04em;margin:0 0 22px}
+body main.engineering .hero-copy h1 {font-size:clamp(30px,4.05vw,52px);overflow-wrap:normal;hyphens:auto}
+body main.engineering .hero-copy .long-title {font-size:clamp(29px,3.5vw,45px)}
+.engineering .lead {font-size:21px;line-height:1.52;color:#465870;margin:0}
+.engineering .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0}
+.engineering article {padding:clamp(21px,2.2vw,30px);border-radius:16px;background:#f6f6f6;display:flex;flex-direction:column}
+.engineering h2,.engineering h3 {margin:0 0 14px;font-size:clamp(23px,2.1vw,28px);font-weight:500;line-height:1.15;letter-spacing:-.025em}
+.engineering :is(article,.detail,.std-request) p {font-size:18px;line-height:1.54;color:#384759;margin:0}
+.engineering .detail {padding:12px 0;max-width:970px;scroll-margin-top:96px}
+.engineering .detail h2 {font-size:clamp(27px,3vw,39px)}
+.engineering .related {display:flex;flex-wrap:wrap;gap:14px 28px;border-top:1px solid #dce4ee;margin-top:22px;padding:24px 0 4px}
+.engineering .related a,.engineering article a,.engineering .hero-copy a {color:#193ca0;font-size:17px;font-weight:500;line-height:1.35}
+.engineering article a {margin-top:auto;padding-top:20px}
+.engineering .hero-copy a {display:inline-block;margin-top:20px}
+.engineering a:hover {text-decoration:underline;text-underline-offset:4px}
+.engineering .std-request {max-width:900px;margin:42px auto 0;padding:clamp(18px,3vw,36px);background:#eff3f8;border-radius:16px}
+.engineering .std-request img {width:100%;height:155px;object-fit:cover;border-radius:12px}
+.engineering .std-rf {max-width:540px;margin:26px auto 0;text-align:center}
+.engineering .std-rf form {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;text-align:left;margin-top:22px}
+.engineering .std-rf :is(input:not([type=checkbox]),textarea) {min-width:0;width:100%;padding:13px 15px;border:1px solid #b9c9de;border-radius:8px;font:inherit}
+.engineering textarea {min-height:105px}
+.engineering .std-rf label {font-size:15px;display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.engineering .std-rf button {border:none;background:#224fc8;color:#fff;cursor:pointer;border-radius:9px;padding:14px;font:inherit}
+@media(max-width:950px){.engineering .grid{grid-template-columns:1fr}.engineering .hero{grid-template-columns:1fr}.engineering .hero-img{min-height:0;height:clamp(200px,49vw,350px)}}
+@media(max-width:550px){body main.engineering .hero-copy{padding:21px 16px}body main.engineering .hero-copy h1{font-size:clamp(24px,7vw,34px);overflow-wrap:break-word} .engineering .grid{gap:14px;margin:18px 0}.engineering :is(article,.detail,.std-request) p{font-size:17px}.engineering .std-request img{height:108px}}
+.engineering .hero-copy,.engineering .grid>*,.footer .footgrid>* {min-width:0}
+.footer .footgrid a {overflow-wrap:anywhere}
+@media(min-width:951px){.engineering .hero-copy{display:flex;flex-direction:column;justify-content:center;min-height:392px}}

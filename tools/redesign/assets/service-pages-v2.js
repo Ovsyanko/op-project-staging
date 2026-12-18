@@ -29,7 +29,7 @@ if(slug==='revision'){const ri=['077745c26e03.jpg','762cf4bd9a41.webp','1e17c49d
 * Предложения по совершенствованию технологии + смета
 * Оценка пригодности для целей заказчика (в соответствии с тех.заданием)
 * Оценка стоимости с учетом рыночных цен на аналоги, расходов на демонтаж/монтаж/ремонт/доработку... (если требуется)
-...</div><a class="link-pill" href="${B}/tech-audit/">Технологический аудит</a>${form()}</main>`}
+...</div><a class="link-pill" href="${B}/tech-audit/">Технологический аудит</a><a class="link-pill" href="${B}/heat-networks/">Обследование тепловых сетей</a>${form()}</main>`}
 if(slug==='plant'||slug==='supply')m.outerHTML=`<main class="svc"><section class="plant-hero" style="background-image:url('${I('2aca3d79397b.webp')}')"><div class="caption"><small>Изготовление. Поставка. Монтаж</small><strong>Технологическое<br>оборудование</strong></div></section><div class="plant-copy"><strong>Проектные решения по созданию новых или оптимизации существующих производственных процессов как правило предполагают необходимость поставки технологического оборудования.</strong>
 
 Как мы работаем:
